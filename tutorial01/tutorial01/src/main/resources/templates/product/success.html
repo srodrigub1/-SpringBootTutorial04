@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+
+    <title th:text="${title}"></title>
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <div class="container my-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <div class="alert alert-success" role="alert">
+                            <h4 class="alert-heading">Product Created!</h4>
+                            <p>Your product has been successfully created and added to the store.</p>
+                            <hr>
+                            <p class="mb-0">Thank you for using our online store!</p>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <a th:href="@{/products}" class="btn btn-primary me-2">View All Products</a>
+                            <a th:href="@{/products/create}" class="btn btn-success">Create Another Product</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
